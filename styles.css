@@ -46,6 +46,8 @@ kbd{font-family:var(--mono);border:1px solid currentColor;padding:0 4px;font-siz
 ::selection{background:var(--fg);color:var(--bg)}
 :focus-visible{outline:var(--edge) solid currentColor;outline-offset:4px}
 .dim{opacity:.42}
+/* пиксельный знак Telegram (символ #i-tg в index.html), размер — по месту */
+.ico{display:inline-block;fill:currentColor}
 
 /* режимные блоки */
 html[data-mode="work"] .onlyLife,
@@ -90,15 +92,31 @@ body.switching .flash{animation:sweep .28s steps(4,end) 1}
   position:relative;z-index:2;
   padding:5px calc(var(--u)*2);
   font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-  transition:color .18s steps(3,end);
+  transition:color .18s steps(3,end),opacity .18s steps(3,end);
 }
 .switch__opt[aria-pressed="true"]{color:var(--bg)}
+.switch__opt[aria-pressed="false"]:hover{opacity:.55}
 .switch__thumb{
   position:absolute;top:0;bottom:0;left:0;width:50%;
   background:var(--fg);z-index:1;
   transition:transform .22s steps(4,end);
 }
 html[data-mode="life"] .switch__thumb{transform:translateX(100%)}
+/* ── подсказка у переключателя ──────────── */
+/* показывается один раз посетителю; прячется при переключении, клике или скролле */
+.switch__hint{
+  position:absolute;top:calc(100% + 6px);left:0;z-index:5;
+  display:none;width:max-content;max-width:min(360px,calc(100vw - var(--u)*4));
+  padding:calc(var(--u)*1.5) calc(var(--u)*2);
+  background:var(--fg);color:var(--bg);
+  font-size:12px;line-height:1.6;text-transform:none;letter-spacing:0;
+}
+.switch__hint.is-on{display:block;animation:hint-in .28s steps(4,end)}
+.switch__hint>span{display:block}
+.switch__hint>span+span{opacity:.7}
+.switch__hint kbd{padding:0 3px}
+@keyframes hint-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (pointer:coarse),(max-width:700px){.hint__keys{display:none}}
 
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:51;pointer-events:none}
 .progress span{display:block;height:100%;width:0;background:var(--fg);opacity:.85}
@@ -176,9 +194,10 @@ html[data-mode="life"] .switch__thumb{transform:translateX(100%)}
   box-shadow:6px 6px 0 0 var(--fg);
   transition:transform .1s steps(2,end),box-shadow .1s steps(2,end);
 }
-.btn--ghost{background:transparent;color:var(--fg)}
 .btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 0 var(--fg)}
 .btn:active{transform:translate(6px,6px);box-shadow:0 0 0 0 var(--fg)}
+/* 18px = 12 клеток знака по 3 px на retina; центр знака — на середине текста кнопки */
+.btn .ico{width:18px;height:18px;margin-right:var(--u);vertical-align:-4px}
 
 /* портрет */
 .hero__portrait{margin:0;justify-self:end;width:100%;max-width:460px}
@@ -271,6 +290,38 @@ html[data-mode="life"] .switch__thumb{transform:translateX(100%)}
 }
 .route__pin--now{box-shadow:0 0 0 4px var(--bg),0 0 0 6px currentColor}
 
+/* ── CHANNEL ────────────────────────────── */
+.chanhead{
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;
+  gap:var(--u) calc(var(--u)*3);margin-bottom:calc(var(--u)*6);
+}
+.chanhead__ico{display:grid;place-items:center;width:calc(var(--u)*7);height:calc(var(--u)*7);background:var(--fg);color:var(--bg)}
+/* 30px = 12 клеток по 5 px на retina */
+.chanhead__ico .ico{width:30px;height:30px}
+.chanhead__id{display:grid}
+.chanhead__k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.5}
+.chanhead__handle{
+  justify-self:start;
+  font-family:var(--pixel);font-size:clamp(44px,6vw,84px);line-height:.9;font-weight:700;
+}
+.chanhead__handle:hover{text-decoration:underline;text-decoration-thickness:var(--edge);text-underline-offset:.12em}
+.chanhead__desc{grid-column:1/-1;max-width:58ch;font-size:16px;opacity:.85}
+
+/* карточка поста: рубрика, начало поста, «читать»; карточка-ссылка инвертируется при наведении */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u)*1.5);margin-bottom:calc(var(--u)*5)}
+.posts li{display:grid}
+.post{
+  display:grid;grid-template-rows:auto 1fr auto;gap:calc(var(--u)*1.5);
+  border:var(--edge) solid currentColor;padding:calc(var(--u)*3);
+  transition:background-color .12s steps(2,end),color .12s steps(2,end);
+}
+a.post:hover{background:var(--fg);color:var(--bg)}
+.post__tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.5}
+.post__text{font-size:15px;line-height:1.6;opacity:.88;text-wrap:pretty}
+/* реплика диалога или отдельный афоризм — всегда с новой строки */
+.post__line{display:block;text-wrap:balance}
+a.post:hover .post__text{opacity:1}
+
 /* ── LINKS ──────────────────────────────── */
 .chan{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--u)*3);align-items:stretch}
 .chan__main,.chan__other{
@@ -282,10 +333,13 @@ html[data-mode="life"] .switch__thumb{transform:translateX(100%)}
 .chan__main:hover,.chan__other:hover{transform:translate(3px,3px)}
 .chan__main:hover{box-shadow:3px 3px 0 0 var(--fg)}
 .chan__label{font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.5}
+.chan__label .ico{width:12px;height:12px;margin-right:6px;vertical-align:-1px}
 .chan__title{font-family:var(--pixel);font-size:clamp(34px,4.4vw,62px);line-height:.95;font-weight:700}
 .chan__desc{max-width:42ch;font-size:15px;opacity:.82}
-.chan__go{margin-top:auto;padding-top:calc(var(--u)*2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.chan__go::after{content:'';display:block;height:var(--edge);background:currentColor;margin-top:4px}
+/* строка-призыв с линией: «подписаться →» в плитке канала, «читать →» в карточке поста */
+.chan__go,.post__go{margin-top:auto;padding-top:calc(var(--u)*2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.post__go{justify-self:start}
+.chan__go::after,.post__go::after{content:'';display:block;height:var(--edge);background:currentColor;margin-top:4px}
 
 /* «другая сторона» — инвертированная плитка */
 .chan__other{background:var(--fg);color:var(--bg)}
@@ -326,8 +380,13 @@ html[data-mode="life"] .switch__thumb{transform:translateX(100%)}
 
 @media (max-width:1000px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* третья карточка не остаётся одна в неполном ряду */
+  .posts li:last-child{grid-column:1/-1}
+  .posts li:last-child .post__text{max-width:62ch}
   .bar__nav{display:none}
   .switch{margin-left:auto}
+  .switch__hint{left:auto;right:0}
 }
 
 @media (max-width:900px){
@@ -370,6 +429,11 @@ html[data-mode="life"] .switch__thumb{transform:translateX(100%)}
   body{font-size:14px}
   .wrap{padding:0 calc(var(--u)*2.5)}
   .cards{grid-template-columns:1fr}
+  .posts{grid-template-columns:1fr;gap:var(--u)}
+  .chanhead{gap:var(--u) calc(var(--u)*2);margin-bottom:calc(var(--u)*5)}
+  .chanhead__ico{width:calc(var(--u)*6);height:calc(var(--u)*6)}
+  .chanhead__ico .ico{width:28px;height:28px}
+  .chanhead__handle{font-size:40px}
   .route__year{font-size:20px}
   .log__item{grid-template-columns:6ch 20px 1fr}
   .log__year{font-size:20px}

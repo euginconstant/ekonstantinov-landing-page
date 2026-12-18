@@ -10,12 +10,39 @@
 <title>work | life</title>
 <meta name="description" content="Евгений Константинов — бигтех и Go в Авито. Один сайт, два режима: work и life.">
 <link rel="icon" type="image/png" href="assets/favicon-src.png">
+
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115160748', 'ym');
+
+    ym(115160748, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<noscript><div><img src="https://mc.yandex.ru/watch/115160748" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<!-- пиксельный знак Telegram — общий для кнопок и ссылок на каналы.
+     бумажный самолётик 12×12: нос в правом верхнем углу, два крыла и сгиб между ними -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-tg" viewBox="0 0 12 12" shape-rendering="crispEdges">
+    <rect x="10" y="0" width="2" height="1"/><rect x="8" y="1" width="3" height="1"/><rect x="6" y="2" width="5" height="1"/>
+    <rect x="4" y="3" width="4" height="1"/><rect x="9" y="3" width="2" height="1"/><rect x="2" y="4" width="5" height="1"/><rect x="9" y="4" width="2" height="1"/>
+    <rect x="1" y="5" width="5" height="1"/><rect x="8" y="5" width="2" height="1"/><rect x="2" y="6" width="3" height="1"/><rect x="7" y="6" width="3" height="1"/>
+    <rect x="3" y="7" width="1" height="1"/><rect x="6" y="7" width="4" height="1"/><rect x="4" y="8" width="6" height="1"/>
+    <rect x="5" y="9" width="4" height="1"/><rect x="6" y="10" width="2" height="1"/>
+  </symbol>
+</svg>
 
 <div class="grain" aria-hidden="true"></div>
 <div class="flash" id="flash" aria-hidden="true"></div>
@@ -37,14 +64,21 @@
   </a>
 
   <div class="switch" role="group" aria-label="Режим: work или life">
-    <button type="button" class="switch__opt" data-mode-btn="work" aria-pressed="true">work</button>
-    <button type="button" class="switch__opt" data-mode-btn="life" aria-pressed="false">life</button>
+    <button type="button" class="switch__opt" data-mode-btn="work" aria-pressed="true" title="Переключить на work">work</button>
+    <button type="button" class="switch__opt" data-mode-btn="life" aria-pressed="false" title="Переключить на life">life</button>
     <span class="switch__thumb" aria-hidden="true"></span>
+    <!-- подсказка показывается один раз: пока посетитель не понял, что work | life — это рубильник -->
+    <button type="button" class="switch__hint" id="modeHint">
+      <span>Сайт в двух режимах — переключай тут<span class="hint__keys"> или клавишами <kbd>W</kbd> / <kbd>L</kbd></span></span>
+      <span class="onlyWork">life → дороги, Fujifilm и маленькие истории</span>
+      <span class="onlyLife">work → Go, adtech, архитектура</span>
+    </button>
   </div>
 
   <nav class="bar__nav" aria-label="Разделы">
     <a href="#whoami">whoami</a>
     <a href="#skills">skills</a>
+    <a href="#channel">channel</a>
     <a href="#story"><span class="onlyWork">history</span><span class="onlyLife">route</span></a>
     <a href="#links">links</a>
   </nav>
@@ -96,11 +130,8 @@
         </div>
 
         <div class="hero__cta">
-          <a class="btn onlyWork" href="https://t.me/work_is_ok" target="_blank" rel="noopener">→ читать канал work</a>
-          <a class="btn onlyLife" href="https://t.me/home_is_better" target="_blank" rel="noopener">→ читать канал life</a>
-          <button class="btn btn--ghost" type="button" data-switch>
-            <span class="onlyWork">переключиться на life</span><span class="onlyLife">переключиться на work</span>
-          </button>
+          <a class="btn onlyWork" href="https://t.me/work_is_ok" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg>читать канал work</a>
+          <a class="btn onlyLife" href="https://t.me/home_is_better" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg>читать канал life</a>
         </div>
       </div>
 
@@ -217,6 +248,90 @@
           <span>расти самому и растить других: книги, менторство, новые навыки</span>
         </li>
       </ul>
+    </div>
+    <div class="sep" aria-hidden="true"></div>
+  </section>
+
+  <!-- ═══ CHANNEL ═══ -->
+  <!-- примеры постов канала: рубрика, начало поста и ссылка на сам пост -->
+  <section class="sect" id="channel">
+    <div class="wrap">
+      <h2 class="h2"><span class="dim">$</span> cat channel.md</h2>
+
+      <div class="chanhead">
+        <span class="chanhead__ico" aria-hidden="true"><svg class="ico"><use href="#i-tg"/></svg></span>
+        <div class="chanhead__id">
+          <span class="chanhead__k">канал в Telegram</span>
+          <a class="chanhead__handle onlyWork" href="https://t.me/work_is_ok" target="_blank" rel="noopener">@work_is_ok</a>
+          <a class="chanhead__handle onlyLife" href="https://t.me/home_is_better" target="_blank" rel="noopener">@home_is_better</a>
+        </div>
+        <p class="chanhead__desc onlyWork">Про развитие инженеров, арх.дизайн больших систем и adtech изнутри. Разборы решений из прода, допущенные и предотвращённые ошибки.</p>
+        <p class="chanhead__desc onlyLife">Маленькие истории из жизни: кадры на Fujifilm, дороги, походы и километры. Что происходит, когда ноутбук закрыт.</p>
+      </div>
+
+      <ol class="posts onlyWork" aria-label="Примеры статей из канала">
+        <li>
+          <a class="post" href="https://t.me/work_is_ok/33" target="_blank" rel="noopener">
+            <span class="post__tag">продуктовая разработка и фейлы</span>
+            <p class="post__text">Неделю назад мы вляпались в классную историю. Две системы полностью согласовали контракт до самых милликопеек. И не учли приписки «без НДС» во второй системе. А первая, конечно же, работала «с НДС». За мои годы бигтеха случай, мягко говоря, нетипичный.</p>
+            <span class="post__go">читать в Telegram →</span>
+          </a>
+        </li>
+        <li>
+          <a class="post" href="https://t.me/work_is_ok/36" target="_blank" rel="noopener">
+            <span class="post__tag">личный опыт и менторство</span>
+            <p class="post__text">Что самое важное я бы сказал себе 10 лет назад, приходя в Авито? Отдых – это бездействие. Восстановление тела и ума перед новыми активностями. Но не активности как единственный способ отдыха.</p>
+            <span class="post__go">читать в Telegram →</span>
+          </a>
+        </li>
+        <li>
+          <a class="post" href="https://t.me/work_is_ok/61" target="_blank" rel="noopener">
+            <span class="post__tag">ии и технологии для работы</span>
+            <p class="post__text">Главная проблема «умных игрушек» вроде носимого диктофона — их изоляция в личной инфраструктуре. Нам кажется, что новый инструмент решит все проблемы, но на старте он лишь создаёт их…</p>
+            <span class="post__go">читать в Telegram →</span>
+          </a>
+        </li>
+      </ol>
+
+      <ol class="posts onlyLife" aria-label="Примеры историй из канала">
+        <li>
+          <a class="post" href="https://t.me/home_is_better/917" target="_blank" rel="noopener">
+            <span class="post__tag">путешествия</span>
+            <p class="post__text">
+              <span class="post__line">– Хеллоу, май френдс, – внезапно ловит нас непохожий на охранника египтянин и пытается провести экскурсию по парку.</span>
+              <span class="post__line">– Жень, пойдём отсюда, он странный</span>
+              <span class="post__line">– Да-всё-норм</span>
+              <span class="post__line">– Жень, он куда-то ведёт нас, мне не по себе</span>
+              <span class="post__line">– Да-всё-норм</span>
+              <span class="post__line">– ЖЕНЯ, ТАМ МУЖИК С РУЖЬЁМ!!!</span>
+            </p>
+            <span class="post__go">читать в Telegram →</span>
+          </a>
+        </li>
+        <li>
+          <a class="post" href="https://t.me/home_is_better/899" target="_blank" rel="noopener">
+            <span class="post__tag">восстановление от работы</span>
+            <p class="post__text">При слове «санаторий» фантазия рисует наследие советского прошлого. Но этот санаторий гордо несёт 4 звезды и гордится своими номерами «европейского класса». Да, вместо all inclusive вы тут будете жить в «полном пансионе»…</p>
+            <span class="post__go">читать в Telegram →</span>
+          </a>
+        </li>
+        <li>
+          <a class="post" href="https://t.me/home_is_better/849" target="_blank" rel="noopener">
+            <span class="post__tag">мысли вслух и фото, фото</span>
+            <p class="post__text">
+              <span class="post__line">Живущий в горах не поймёт радости от встречи с горами.</span>
+              <span class="post__line">Живущий у моря не поймёт радости от встречи с морем.</span>
+              <span class="post__line">Чувства рождаются не в изобилии, а в нехватке. Поэтому каждая редкая встреча превращается в таинство: долгая дорога, предвкушение.</span>
+            </p>
+            <span class="post__go">читать в Telegram →</span>
+          </a>
+        </li>
+      </ol>
+
+      <div class="channel__cta">
+        <a class="btn onlyWork" href="https://t.me/work_is_ok" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg>читать канал work</a>
+        <a class="btn onlyLife" href="https://t.me/home_is_better" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg>читать канал life</a>
+      </div>
     </div>
     <div class="sep" aria-hidden="true"></div>
   </section>
@@ -377,7 +492,7 @@
 
       <div class="chan">
         <a class="chan__main" id="chanMain" href="https://t.me/work_is_ok" target="_blank" rel="noopener">
-          <span class="chan__label"><span class="onlyWork">work</span><span class="onlyLife">life</span></span>
+          <span class="chan__label"><svg class="ico" aria-hidden="true"><use href="#i-tg"/></svg><span class="onlyWork">work</span><span class="onlyLife">life</span></span>
           <span class="chan__title onlyWork">@work_is_ok</span>
           <span class="chan__title onlyLife">@home_is_better</span>
           <span class="chan__desc onlyWork">Про развитие инженеров, арх.дизайн больших систем и adtech изнутри. Разборы решений из прода, допущенные и предотвращённые ошибки.</span>
@@ -419,6 +534,7 @@
 
 </main>
 
+<script src="analytics.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

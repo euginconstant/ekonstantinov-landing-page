@@ -54,6 +54,8 @@
     if (mode !== 'work' && mode !== 'life') mode = 'work';
     const changed = html.dataset.mode !== mode;
     html.dataset.mode = mode;
+    if (window.landingAnalytics) window.landingAnalytics.mode(mode);
+    if (!opts.silent) hideHint();
 
     modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modeBtn === mode)));
     document.querySelectorAll('.bar__host, .foot__host, .h2__mode').forEach(el => { el.textContent = mode; });
@@ -94,11 +96,28 @@
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
     const k = e.key.toLowerCase();
+    if (k === 'escape') { hideHint(); return; }
     if (k === 'w' || k === 'ц') setMode('work');
     else if (k === 'l' || k === 'д') setMode('life');
     else if (k === 'arrowleft') setMode('work');
     else if (k === 'arrowright') setMode('life');
   });
+
+  /* ── подсказка у переключателя ─────────── */
+  /* один раз на посетителя; прячется при переключении, клике, Esc или скролле */
+  const hint = document.getElementById('modeHint');
+  let hintTimer = null;
+  const hideHint = () => { clearTimeout(hintTimer); if (hint) hint.classList.remove('is-on'); };
+  if (hint) {
+    let seen = false;
+    try { seen = !!localStorage.getItem('modeHint'); } catch (e) { /* приватный режим — покажем */ }
+    if (!seen) {
+      try { localStorage.setItem('modeHint', '1'); } catch (e) { /* не запомнится — не страшно */ }
+      hintTimer = setTimeout(() => hint.classList.add('is-on'), 1700);
+    }
+    hint.addEventListener('click', hideHint);
+  }
+  window.addEventListener('scroll', () => { if (window.scrollY > 160) hideHint(); }, { passive: true });
 
   /* ── маршрут (life) ───────────────────── */
   const routeWrap = document.querySelector('.routewrap');
@@ -162,7 +181,7 @@
   onScroll();
 
   /* ── появление блоков ────────────────── */
-  const targets = document.querySelectorAll('.log__item, .cards li, .route__stop, .prose p, .facts, .lead, .chan__main, .chan__other');
+  const targets = document.querySelectorAll('.log__item, .cards li, .route__stop, .prose p, .facts, .lead, .chan__main, .chan__other, .chanhead, .post, .channel__cta');
   targets.forEach(t => t.classList.add('reveal'));
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
